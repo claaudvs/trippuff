@@ -1,5 +1,19 @@
-# Skill: Material 3 Motion UI — Easing, Durations, Transitions & Physics
+---
+name: material-motion-ui
+description: >
+  Generate responsive and expressive UI motion systems using
+  Material Design 3 easing, durations, transition patterns,
+  and physics-based motion principles for React, Next.js,
+  Framer Motion, Tailwind, and modern frontend applications.
+tools:
+  - Read
+  - Edit
+  - Grep
+---
 
+# Material 3 Motion UI
+
+...
 ## Purpose
 
 Use this skill to design and implement responsive, expressive, and accessible UI motion based on Material Design 3 motion principles.
