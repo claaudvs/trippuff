@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import clsx from "clsx";
 
 function SunIcon() {
@@ -40,6 +41,24 @@ function MoonIcon() {
   );
 }
 
+function BackIcon() {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M19 12H5M12 19l-7-7 7-7" />
+    </svg>
+  );
+}
+
 // 4-pointed star — brand mark for Trippuff
 function AppLogo() {
   return (
@@ -49,9 +68,28 @@ function AppLogo() {
   );
 }
 
+const iconBtnClass = clsx(
+  "relative w-10 h-10 rounded-full overflow-hidden",
+  "flex items-center justify-center",
+  "text-(--md-on-surface-variant)",
+  "cursor-pointer select-none",
+  "before:absolute before:inset-0 before:rounded-full before:pointer-events-none",
+  "before:bg-(--md-on-surface) before:opacity-0",
+  "before:transition-opacity before:duration-[200ms] before:ease-[cubic-bezier(0.2,0,0,1)]",
+  "hover:before:opacity-[0.08]",
+  "active:before:opacity-[0.12]",
+  "active:scale-95",
+  "transition-transform duration-[200ms] ease-[cubic-bezier(0.2,0,0,1)]",
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--md-primary)",
+);
+
 export function TopBar() {
   const [isDark, setIsDark] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const isDetailPage = pathname?.startsWith("/travel/");
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -76,24 +114,32 @@ export function TopBar() {
   return (
     <header
       className={clsx(
-        // Floating card — detached from edges
         "fixed top-3 left-3 right-3 z-50 h-18 sm:left-4 sm:right-4 sm:top-4",
         "flex items-center justify-between px-4 sm:px-5",
-        // Card surface + M3 elevation level 2
         "bg-(--md-surface-container-low) rounded-2xl",
         "shadow-2xl",
-        "dark:shadow-2xl",
       )}
     >
-      {/* Brand identity */}
-      <div className="flex items-center gap-2.5 select-none">
-        <span className="text-(--md-primary)">
-          <AppLogo />
-        </span>
-        <span className="text-[17px] font-semibold tracking-tight text-(--md-on-surface)">
-          Trippuff
-        </span>
-      </div>
+      {isDetailPage ? (
+        /* Back button — shown on travel detail pages */
+        <button
+          onClick={() => router.back()}
+          aria-label="Volver"
+          className={iconBtnClass}
+        >
+          <BackIcon />
+        </button>
+      ) : (
+        /* Brand identity — shown on all other pages */
+        <div className="flex items-center gap-2.5 select-none">
+          <span className="text-(--md-primary)">
+            <AppLogo />
+          </span>
+          <span className="text-[17px] font-semibold tracking-tight text-(--md-on-surface)">
+            Trippuff
+          </span>
+        </div>
+      )}
 
       {/* Dark / light toggle — M3 icon button */}
       <button
@@ -101,19 +147,7 @@ export function TopBar() {
         aria-label={isDark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
         disabled={!mounted}
         className={clsx(
-          "relative w-10 h-10 rounded-full overflow-hidden",
-          "flex items-center justify-center",
-          "text-(--md-on-surface-variant)",
-          "cursor-pointer select-none",
-          // M3 state layer
-          "before:absolute before:inset-0 before:rounded-full before:pointer-events-none",
-          "before:bg-(--md-on-surface) before:opacity-0",
-          "before:transition-opacity before:duration-[200ms] before:ease-[cubic-bezier(0.2,0,0,1)]",
-          "hover:before:opacity-[0.08]",
-          "active:before:opacity-[0.12]",
-          "active:scale-95",
-          "transition-transform duration-[200ms] ease-[cubic-bezier(0.2,0,0,1)]",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--md-primary)",
+          iconBtnClass,
           "disabled:pointer-events-none disabled:opacity-0",
         )}
       >
