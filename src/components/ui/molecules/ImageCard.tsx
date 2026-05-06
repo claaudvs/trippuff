@@ -23,7 +23,7 @@ export function ImageCard({
         "rounded-3xl overflow-hidden relative cursor-pointer select-none",
         "animate-[card-enter_500ms_cubic-bezier(0.05,0.7,0.1,1.0)_both]",
         "group transition-[box-shadow,transform] duration-300 ease-[cubic-bezier(0.2,0,0,1.0)]",
-        "shadow-lg hover:shadow-2xl hover:scale-[1.015] active:scale-[0.99]",
+        "shadow-2xl hover:shadow-2xl hover:scale-[1.015] active:scale-[0.99]",
         className
       )}
     >
